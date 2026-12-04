@@ -1142,6 +1142,13 @@
                 <p>
                   There were two types of time selections in the system: The generic timeframes (relative time selection, such as “Past 7 Days”), and the custom time ranges, where users could select a specific period within the past 30 days.
                 </p>   
+                
+                <p>
+                  My initial proposal handled these two cases differently: For <b>generic timeframes, I treated them as dynamic and reusable</b> — for example, “Past 7 Days” would always represent the latest rolling seven-day 
+                  window, so these filters would never expire and could always be reapplied. For custom time ranges, the situation was more complex. If part or all of the selected timeframe fell outside the 30-day 
+                  retention window, the filter could return incomplete or invalid results. To prevent users from being misled, my initial approach was to <b>disable those expired filters entirely</b>, including their apply 
+                  and copy actions.
+                </p>                
 
                 </div>
             </div>
@@ -1163,17 +1170,12 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-52.png" class="icon_numbers" alt="Number 1"></td>
-                          <td class="column02"><p>
-                             My initial proposal handled these two cases differently: For generic timeframes, I treated them as dynamic and reusable — for example, “Past 7 Days” would always represent the latest rolling seven-day 
-                             window, so these filters would never expire and could always be reapplied. For custom time ranges, the situation was more complex. If part or all of the selected timeframe fell outside the 30-day 
-                             retention window, the filter could return incomplete or invalid results. To prevent users from being misled, my initial approach was to disable those expired filters entirely, including their apply 
-                             and copy actions.
-                          </p>
-
+                          <td class="column02">
                           <p>
-                             Based on that logic, my initial design used warning icons with tooltip in the filter list to indicate expired timeframes. However, during iteration, I realized this approach relied on real-time API 
-                             calls, and we couldn’t reliably determine a filter’s expiration status directly within the list view. This led me to rethink the interaction and <b>collaborate with engineering on a more feasible solution</b>. 
-                             Eventually, I <b>utilized a dedicated tab to categorize expired filters, and paired it with clear expiration messaging</b> to help users quickly understand why those filters were no longer applicable.
+                            Based on that logic, I initially used warning icons with tooltip in the filter list to indicate expired timeframes. However, engineering confirmed that this 
+                            approach required real-time API calls, making it difficult to reliably identify expired filters directly in the list view. I then rethought the interaction 
+                            and eventually utilized a <b>dedicated tab to categorize expired filters, and paired it with clear expiration messaging</b> to help users quickly understand why 
+                            those filters were no longer applicable. We also plan to explore editing capabilities in phase two.
                           </p>   
 
                         </td>
@@ -1223,8 +1225,8 @@
 
 
                 <p>
-                  Filter keys and values were inherently dynamic and could change as configurations evolved. This meant a previously saved filter might later contain keys or values that no longer existed, so we needed a clear way 
-                  to handle and communicate these invalid states to users.
+                  Filter keys and values were inherently <b>dynamic and could change as configurations evolved</b>. This meant a previously saved filter might later contain keys or values that no longer existed, so we needed a clear way 
+                  to handle and communicate these invalid states to users. I collaborated closely with SMEs and developers, and explored five key approaches throughout the process:
                 </p>   
 
 
@@ -1248,12 +1250,14 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-52.png" class="icon_numbers" alt="Number 1"></td>
-                          <td class="column02"><p>
-                              In my initial exploration, I considered two approaches: Either automatically removing invalid filter values while notifying users of the changes, or disabling the entire filter set and displaying an 
-                              error message directly in the filter list view. However, during iteration, I realized <b>both approaches relied heavily on real-time API validation</b>, making them impractical within the existing 
-                              technical constraints.
+                          <td class="column02">
+                          <p>
+                            <b>Approach one</b>: Automatically removing invalid filter values while notifying users of the changes.
                           </p>
-                        
+
+                          <p>
+                            <b>Approach two</b>: Disabling the entire filter set and displaying an error message directly in the filter list view.
+                          </p>                        
 
                         </td>
                         </tr>
@@ -1279,10 +1283,9 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-53.png" class="icon_numbers" alt="Number 2"></td>
-                          <td class="column02"><p>
-                              I then shifted the handling into the filter detail view instead. After validating with SMEs, I believed the better experience was to still allow users to apply the filter and view the available 
-                              results, rather than blocking them entirely. I explored marking missing values directly within the filter detail view, and indicating unavailable values again on the results page. However, after 
-                              syncing with engineering, I learned that <b>identifying exactly which values were missing required additional API calls</b>, which would <b>negatively impact system performance</b>.
+                          <td class="column02">
+                          <p>
+                             <b>Approach three</b>: Marking missing values directly within the filter detail view, and indicating unavailable values again on the results page.
                           </p>
                           
 
@@ -1311,10 +1314,9 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-54.png" class="icon_numbers" alt="Number 3"></td>
-                          <td class="column02"><p>
-                              Given that constraint, I explored alternative approaches – such as allowing filters to be applied while automatically omitting invalid values and notifying users afterward, or providing a general warning 
-                              message and guiding users to the filter detail view for more context. I also considered surfacing guidance directly on the results page to help users adjust invalid filters. However, I later realized <b>these 
-                              approaches were also infeasible due to the same API call constraints</b>.
+                          <td class="column02">
+                          <p>
+                            <b>Approach four</b>: Providing a general warning message and guiding users to the filter detail view for more context.
                           </p>
                         
                         </td>
@@ -1342,11 +1344,19 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-55.png" class="icon_numbers" alt="Number 4"></td>
-                          <td class="column02"><p>
-                             I further explored giving users two options: applying the original filter set as-is, or applying the filter while omitting invalid values. However, after confirming with engineering, I learned that 
-                             even when invalid values were not actually applied, they would still appear in the filtered results view. Since we could not automatically remove those missing values from the UI, the experience 
-                             risked becoming misleading and confusing for users. As a result, I ultimately introduced a <b>disclaimer-based solution</b> as a pragmatic workaround to <b>address the API limitations while still keeping 
-                             users informed</b>.
+                          <td class="column02">
+                          <p>
+                            <b>Approach five</b>: Giving users two options – applying the original filter set as-is, or applying the filter while omitting invalid values.
+                          </p>
+
+                          <p>
+                            However, engineering confirmed that <b>identifying missing values would require extra API calls, impacting system performance</b>, so none of these 
+                            approaches was feasible. I also learned that even when invalid values were not actually applied, they would still appear in the filtered results 
+                            view. Since we could not automatically remove those missing values from the UI, the experience risked becoming misleading and confusing for users.
+                          </p>
+
+                          <p>
+                            As a result, I eventually introduced a <b>disclaimer-based solution as a pragmatic workaround</b> to address the API limitations while still keeping users informed.
                           </p>
 
                         </td>
@@ -1394,8 +1404,8 @@
 
 
                 <p>
-                  During implementation, we discovered edge cases where the UI could become out of sync with the latest system state. For example, if User A deleted a saved filter while User B still had its detail view open 
-                  without refreshing, User B could unintentionally apply or share a filter that no longer existed.
+                  During implementation, we uncovered edge cases where the UI could become out of sync with the latest system state. For example, if User A deleted a saved filter while User B still had its detail view open 
+                  without refreshing, User B could unknowingly apply or share a filter that no longer existed.
                 </p>   
 
             </div>
@@ -1413,7 +1423,7 @@
                 <div class="item04" id="f5xc_page">
 
                 <p>
-                  To address these scenarios, I worked with the team to define safeguards such as error messaging and refresh handling to keep users informed and prevent invalid actions.
+                  To prevent this, I worked with the team to define safeguards, including clear error messages and refresh handling, to keep users informed and prevent invalid actions.
                 </p>   
 
                 </div>
@@ -1436,9 +1446,11 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-52.png" class="icon_numbers" alt="Number 1"></td>
-                          <td class="column02"><p>
-                              I started by <b>mapping out four key scenarios</b> and exploring solutions for each. Throughout the process, I continuously involved the DS team in exploration to <b>bring in broader perspectives 
-                              and ensure consistency</b>. I also partnered closely with engineers to validate feasibility and investigate technical constraints, <b>ensuring the solutions were applicable and scalable</b>.
+                          <td class="column02">
+                          <p>
+                            I started by <b>mapping out four key scenarios</b> and exploring solutions for each: side panel open, dropdown active, saved filter applied, and copying & sharing 
+                            a filtered view. I continuously involved the DS team to <b>gather broader perspectives and maintain consistency</b>, and partnered closely with engineers to 
+                            validate feasibility and <b>investigate technical constraints</b>, ensuring the solutions were <b>practical and scalable</b>.
                           </p>
                         
 
@@ -1466,21 +1478,23 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-53.png" class="icon_numbers" alt="Number 2"></td>
-                          <td class="column02"><p>
-                              My initial idea was to show an error message when users applied a deleted saved filter, and automatically refresh the page. However, I learned from engineering that the system <b>could not 
-                              detect deletion at the moment of application without making an additional API call</b>, which would lead to a legacy issue.
+                          <td class="column02">
+                          <p>
+                            Initially, I proposed showing an error message and refreshing the page when users tried to apply a deleted filter. However, engineering confirmed that 
+                            <b>detecting the deletion would require an additional API call, potentially leading to a legacy issue</b>.
                           </p>
                           
                           <p>
-                              We then co-created a new proposal: <b>triggering an API call to verify whether the saved filter still existed after a filter was applied</b>. If it has been deleted, users would be prompted 
-                              to refresh and retrieve the latest state. If they chose not to refresh but modified the filter, the “Update Saved Filter” option would be disabled, while “Save As” would remain available. 
+                            We then co-created an alternative: <b>Triggering an API call to check whether the saved filter still existed after a filter was applied</b>. If it has been deleted, 
+                            users would be prompted to refresh and get the latest state. If they chose not to refresh but modified the filter, the “Update Saved Filter” option would be 
+                            disabled, while “Save As” would remain available.
                           </p>   
 
                           <p>
-                              Although this solution was workable, we believed a pre-check experience would provide a better experience. The DS team and I re-aligned with engineering to evaluate the cost of an additional API call, 
-                              and found it would introduce roughly 2–4 seconds of latency (server response time). To maintain a smooth experience, we might need a loading state (like a spinner) during the wait.
+                            Although this approach was feasible, we felt a <b>pre-check would provide a better experience</b>. The DS team and I revisited the idea with engineering and evaluated 
+                            the cost of an additional API call. We found it would <b>add around 2–4 seconds of server latency</b>, meaning we would need a <b>loading state</b>, such as a spinner, to 
+                            keep users informed while they waited.
                           </p>   
-
 
                         </td>
                         </tr>
@@ -1507,12 +1521,26 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-54.png" class="icon_numbers" alt="Number 3"></td>
-                          <td class="column02"><p>
-                              After another sync with backend engineers, I arrived at a solution that is both <b>feasible and more user-friendly</b>: If users are simply viewing the page with no changes, no message is shown. If they 
-                              edit the filters and choose to save as a new one, we allow it without interruption. If they attempt to update an existing filter, we notify them that the original saved filter no longer exists and 
-                              guide them to use “Save As” instead. If users land on a page via a URL linked to a deleted saved filter, we still render the filtered view as-is, treating it as a new filter state, while informing 
-                              users and offering the option to save it as a new filter.
+                          <td class="column02">
+                          <p>
+                            After another discussion with backend engineers, we landed on a solution that was both <b>feasible and more user-friendly</b>:
                           </p>
+
+                          <p>
+                            <b>Scenario one</b>: If users are just viewing the page without making changes, no message appears. If they modify the filters and choose “Save As,” 
+                            they can proceed without interruption.
+                          </p>                          
+                          
+                          <p>
+                            <b>Scenario two</b>: If users attempt to update an existing filter, we notify them that it no longer exists and guide them to use “Save As” instead.
+                          </p>
+                          
+                          <p>
+                            <b>Scenario three</b>: If users open a URL linked to a deleted filter, we preserve the filtered view as a new filter state, notify them that the 
+                            original no longer exists, and offer the option to save it as a new filter.
+                          </p>
+
+                          
                         
                         </td>
                         </tr>
@@ -1576,9 +1604,9 @@
                       <div class="col-sm-12"> 
                         <div class="item04" id="f5xc_page">
                       <p class="paragraph_below_image">
-                        At the time, our team was experimenting with a new hand-off approach to <b>streamline communication and collaboration between design and engineering</b>. By taking the initiative as the first project to adopt it, 
-                        I helped establish a new standard for execution quality. My handoff documentation was later recognized as <b>a model example and incorporated into the design operations guide</b> for other designers to reference 
-                        and follow.
+                        At the time, our team was experimenting with a new hand-off approach to <b>streamline communication and collaboration between design and engineering</b>. I took 
+                        the initiative to make this the first project to adopt it, helping set a higher standard for execution. My handoff documentation was later recognized as <b>a model 
+                        example and added into the design operations guide</b> for other designers to reference and follow.
                       </p> 
 
                     </div>
@@ -1595,7 +1623,7 @@
                       <div class="col-sm-12"> 
                         <div class="item04" id="f5xc_page">
                       <p class="paragraph_below_image">
-                        After this launch, I <b>scaled the feature across three additional F5XC workspaces</b>, driving both design and implementation consistency. In addition to addressing workspace-specific challenges, I took the 
+                        After the initial launch, I <b>scaled the feature across four additional F5XC workspaces</b>, driving both design and implementation consistency. In addition to addressing workspace-specific challenges, I took the 
                         opportunity to refine the feature during the process, and re-engaged with the Bot Defense PM and development team to ensure new changes were properly ticketed and the previous design were updated accordingly 
                         to <b>maintain consistent logic and visual coherence across the platform</b>.
                       </p>    
@@ -1868,9 +1896,9 @@
               <div class="item04" id="f5xc_page">
 
                 <p class="paragraph_with_space_above">
-                  Through this project, my cross-functional team and I <b>established a collaboration model that strengthened our partnership with the Design System team</b>. 
+                  Through this project, my cross-functional team and I <b>established a collaboration model that strengthened our partnership with the DS team</b>. 
                   This allowed me to leverage their expertise, gather valuable input, and <b>approach challenges from a broader, system-level perspective</b>. This model can 
-                  also be reused by other teams in future projects. (The email exchanges below highlight our close collaboration with the Design System team.)
+                  also be reused by other teams in future projects. (The email exchanges below highlight our close collaboration with the DS team.)
                 </p>    
 
               </div>
@@ -1906,19 +1934,6 @@
 
 
             <img src="img/f5_filter_reusability_picture/impacts_other_services.png" class="big_picture" alt="Impacts – Building Functionalities in Other Three Workspaces">
-
-
-
-
-
-            <div class="col-sm-12"> 
-              <div class="item04" id="f5xc_page">
-                <p class="paragraph_below_image">
-                  My handoff file for this project was also recognized as a model example and incorporated into our design operations guide to <b>elevate standards across the design team</b>.
-                </p>  
-
-          </div>
-      </div>
 
 
    
