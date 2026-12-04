@@ -1965,6 +1965,22 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', end
 
 
 
+
+.design_refinement_picture_smaller{
+	object-fit: contain;
+	width: 100%;
+	height: auto;
+	padding-top: 8%;
+	padding-left: 18%;
+	padding-right: 18%;
+	padding-bottom: 2%;
+}
+
+
+
+
+
+
 .cms_design_refinement_picture{
 	object-fit: contain;
 	width: 100%;
@@ -1974,7 +1990,6 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', end
 	padding-right: 16%;
 	padding-bottom: 2%;
 }
-
 
 
 

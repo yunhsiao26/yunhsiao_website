@@ -78,9 +78,10 @@
   <ul>
     <li><a href="#project_body_first_section">Overview</a></li>
     <li><a href="#design_process">Process</a></li>
+    <li><a href="#background_introduction">Intro</a></li>
     <li><a href="#project_goals_and_design_requirements">Goals</a></li>
     <li><a href="#design_challenges_and_strategies">Strategies</a></li>
-    <li><a href="#design_challenges_and_iteration_new_design_pattern">Iteration</a></li>
+    <li><a href="#design_challenges_and_iteration_new_design_pattern">Challenges</a></li>
     <li><a href="#implementation_support">Implementation</a></li>
     <li><a href="#final_design">Final Design</a></li>
     <li><a href="#impacts">Impacts</a></li>
@@ -242,17 +243,17 @@
 
 
 
-<!-- Project Goals & Design Requirements -->
+<!-- Background Introduction -->
 
-<div id="project_goals_and_design_requirements">
+<div id="background_introduction">
   <div class="project_body_overlay01">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
                 <div class="item04" id="f5xc_page">
-                <h3>Project Goals & Design Requirements</h3>
+                <h3>What are Bot Defense and F5XC?</h3>
 
-                <h6 class="f5xc_color">Clarify target user goals, workflow, pain points, and reshape project scope.</h6>
+                <h6 class="f5xc_color">Background intro.</h6>
 
               <p>
                 F5XC (Distributed Cloud) is a global app delivery and security platform that helps teams deploy, manage, and protect applications across multi-cloud and edge environments. Within that, Bot Defense is a key product area that protects 
@@ -289,11 +290,39 @@
 
 
 
+      </div>
+    </div>
+</div>
+</div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Project Goals & Design Requirements -->
+
+<div id="project_goals_and_design_requirements">
+  <div class="project_body_overlay02">
+    <div class="container">
+        <div class="row">
             <div class="col-sm-12"> 
-               <div class="item04" id="f5xc_page">
-    
-             <p class="paragraph_below_image">
+                <div class="item04" id="f5xc_page">
+                <h3>What are the target user needs and the project goals?</h3>
+
+                <h6 class="f5xc_color">Clarify target user goals, workflow, pain points, and reshape project scope.</h6>
+
+             <p>
               I helped envision improvements to the Bot Defense service from the ground up, guided by <b>user journey research across three key personas</b>, feature benchmarking, and competitive analysis.
              </p>     
     
@@ -420,7 +449,7 @@
     <div class="item04" id="f5xc_page">
 
   <p class="paragraph_below_image">
-    As the design evolved, I worked closely with the PM to refine the scope and prioritize key functionality. For Phase one, we focused on four core capabilities:
+    As the design evolved, I worked closely with the PM to refine the scope and prioritize key functionality. For phase one, we focused on four core capabilities:
   </p>    
 
 
@@ -473,7 +502,7 @@
 <!-- Design Challenges & Strategies  -->
 
 <div id="design_challenges_and_strategies">
-  <div class="project_body_overlay02">
+  <div class="project_body_overlay01">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
@@ -568,7 +597,7 @@
                             
                               <p>
                                 I used participatory design by partnering with 20+ subject matter experts (SMEs) through a bi-weekly recurring session and Maze studies to clarify requirements, rescope projects, and validate design. 
-                                SMEs included technical account managers (TAMs), data scientists, solution architects, PMs, etc., whose insights are closely aligned with our clients'/end-users'.
+                                SMEs included TAMs, data scientists, solution architects, PMs, etc., whose insights are closely aligned with our clients'/end-users'.
                               </p>
 
                             </td>
@@ -724,13 +753,13 @@
 <!-- Design Challenges & Iteration – New Design Pattern -->
 
 <div id="design_challenges_and_iteration_new_design_pattern">
-  <div class="project_body_overlay01">
+  <div class="project_body_overlay02">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
                 <div class="item04" id="f5xc_page">
 
-                <h3>Design Challenges & Iteration – New Design Pattern</h3>
+                <h3>Design Challenge 1 – New Design Pattern</h3>
 
                 <h6 class="f5xc_color">Develop feasible and scalable solutions to accommodate new functionality across the platform.</h6>
 
@@ -761,11 +790,9 @@
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-52.png" class="icon_numbers" alt="Number 1"></td>
                           <td class="column02"><p>
-                              My exploration began with reusing existing UI elements such as the filter icon or the “more actions” control to trigger a dropdown menu. During iteration, I realized users could already share 
-                              filtered views simply by copying the browser URL, so a dedicated “copy to share” action was not essential, and people wanted clearer visibility of which filter was currently applied, so I explored 
-                              <b>surfacing the applied filter name and status directly in the first layer</b>, and removed the share action. I also <b>reduced the steps to access saved filters</b> by introducing a dropdown to display filters 
-                              available for the current page. In parallel, I <b>refined the save logic with role-based permissions</b> – only filter owners and admins could update an existing saved filter after editing, while others 
-                              could only “save as” a new version.
+                              My exploration began with using the existing filter icon or the “more actions” control to trigger a dropdown menu. During iteration, I realized users could 
+                              already share filtered views simply by copying the browser URL, so a dedicated “Copy to Share” action was not essential. People also wanted clearer visibility 
+                              of which filter was currently applied, so I explored <b>showing the applied filter name and status in the first layer</b>, and removed the “Share” action.
                           </p>
                         
                         </td>
@@ -793,14 +820,14 @@
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-53.png" class="icon_numbers" alt="Number 2"></td>
                           <td class="column02"><p>
-                              I later explored alternative information architectures for the filter feature, along with different visual treatments for edited saved filters. However, after consulting with the DS team, I realized 
+                              I later explored <b>alternative information architectures</b> for the filter feature, along with <b>different visual treatments for edited parts</b>. However, after consulting with the DS team, I realized 
                               the change would have a much broader impact than expected and required deeper exploration. It would significantly delay the release timeline, and likely could not be rolled out consistently across 
-                              other XC workspaces at the same time. As a result, we decided to defer this direction from Phase 1 and carry it forward as a standalone enhancement for a future phase.
+                              other XC workspaces at the same time. As a result, we decided to <b>defer this direction from phase one</b> and carry it forward as <b>a standalone enhancement for a future phase</b>.
                           </p>
                           
                           <p>
                               This experience reinforced an important mindset for me: Although I owned the Bot Defense experience, my design decisions impacted the broader XC platform. I <b>aligned closely with my PM to design 
-                              beyond a single workspace</b>, which further shaped my approach of <b>involving the Design System team early and making decisions from a more scalable, system-level perspective</b>.
+                              beyond a single workspace</b>, which further shaped my approach of <b>involving the DS team early and making decisions from a more scalable, system-level perspective</b>.
                           </p>
 
                         </td>
@@ -829,17 +856,23 @@
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-54.png" class="icon_numbers" alt="Number 3"></td>
                           <td class="column02"><p>
-                              Continuing the exploration, to make the feature more <b>visible and easier to access</b>, I moved the “Saved Filters” control into the first layer and gave the “Save” action greater prominence. I also 
-                              explored consolidating the “Update” action with filter access control and placing the “Save Filter” action closer to <b>create a more intuitive workflow</b>. To maintain consistency with other XC 
-                              workspaces, I additionally explored using the “More” menu to house the “Show/Hide Filters” action. Eventually, we found <b>a cleaner layout to surface all key controls in the first layer</b>. 
-                              To make the experience more user-friendly, I introduced new actions such as “Return to Previous Status” and “Restore Defaults.” I also incorporated designer feedback and categorized saved 
-                              filters into “My Filters” and “Others” to <b>improve discoverability and browsing efficiency</b>.
+                              To make the feature more <b>visible and easier to access</b>, I moved the “Saved Filters” control into the first layer and gave the “Save” action greater prominence. 
+                              I also consolidated the “Update” action with filter access control, and placed the “Save Filter” action closer to create a more <b>intuitive workflow</b>. To maintain 
+                              consistency with other XC workspaces, I additionally explored ways to house the “Show/Hide Filters” action.
                           </p>
                         
                           <p>
-                              At the same time, I <b>refined the underlying logic with the PM and SMEs</b>: Users within the same tenant could access shared saved filters. The namespace-based data isolation was preserved to respect 
-                              separation across business units. In addition, each dashboard or report page would <b>only display filters relevant to that specific context, helping users stay focused on their current workflow</b>.
+                              Eventually, we found <b>a cleaner layout to surface all key controls in the first layer</b>. To make the experience more user-friendly, I introduced new actions such as 
+                              <b>“Return to Previous Status”</b> and <b>“Restore Defaults.”</b> I also used a dropdown listing filters available on the current page, organized into “My Filters” and “Others” 
+                              for <b>quicker access</b>.
                           </p>
+
+                          <p>
+                              Besides, I <b>defined the save logic with role-based permissions</b>, and <b>refined the underlying logic with the PM and SMEs</b>: Only filter owners and admins could update 
+                              an existing saved filter after editing, while other users could only “Save As” a new version. Users within the same tenant could access shared saved filters. 
+                              The namespace data isolation was preserved to respect separation across business units.
+                          </p>
+
 
                         </td>
                         </tr>
@@ -874,23 +907,25 @@
 <!-- Design Challenges & Iteration – Information Presentation & Control -->
 
 <div id="design_challenges_and_iteration_information_presentation_and_control">
-  <div class="project_body_overlay02">
+  <div class="project_body_overlay01">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
                 <div class="item04" id="f5xc_page">
 
-                <h3>Design Challenges & Iteration – Information Presentation & Control</h3>
+                <h3>Design Challenge 2 – Information Presentation & Control</h3>
 
                 <h6 class="f5xc_color">Streamline filter access, application, sharing, and management workflows.</h6>
 
 
                 <p>
-                  To support reusing filters, we needed a seamless way for users to access previously saved filters for quick application and sharing. To keep the system maintainable, we also introduced deletion capabilities 
-                  for outdated and invalid filters.
+                  To support filter reuse and management, I introduced a side panel that displays saved filters on each dashboard and report page when users choose to “View More Details.” 
+                  The list was <b>context-aware to help users stay focused</b>. 
                 </p>   
 
-
+                <p>
+                  I explored multiple approaches for information architecture and interaction design along the way:
+                </p>   
 
                 </div>
             </div>
@@ -911,21 +946,20 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-52.png" class="icon_numbers" alt="Number 1"></td>
-                          <td class="column02"><p>
-                              To support this workflow, I introduced a side modal in each dashboard and report page to present saved filters. The list was context-aware — showing only filters that could be applied to the current page — helping 
-                              users <b>stay focused and reducing unnecessary noise</b>. During iteration, I added a “Description” field so users could <b>provide context and quickly understand the purpose of each saved filter</b>. I also introduced a 
-                              “Created by” column, since saved filters were visible to all users within the same tenant.
+                          <td class="column02">
+                          <p>
+                              For filter access and detail presentation, one idea suggested during a design review was enabling cross-page filter access through a dropdown menu. I later 
+                              aligned with the PM and SMEs and validated that <b>users rarely needed to switch pages in that moment</b>, and the interaction also conflicted with design system 
+                              guidelines, so we decided not to pursue it.
                           </p>
                         
                           <p>
-                              I explored multiple approaches for information architecture and interaction design along the way. One idea was enabling cross-page filter access through a dropdown menu. It was suggested during a design review. 
-                              However, after aligning with the PM and SMEs, I realized users rarely needed to switch pages in that moment, and the interaction also conflicted with design system guidelines, so we decided not to pursue it. 
-                              I also iterated on how users could view complete filter values. I initially explored accordions, but the component was being phased out due to long-scroll usability issues elsewhere in the system. I then tested 
-                              hover-based previews, but that conflicted with existing tooltip usage for truncated names. Eventually, I introduced a click-to-view detail pattern <b>using a multi-layer modeless experience, allowing users to focus 
-                              on filter details</b> such as the name, description, and full filter values. In parallel, I tested multiple panel widths. Through SME feedback, I found that a <b>medium-width panel struck the best balance</b> — it 
-                              <b>accommodated more content while preserving enough background context</b> for users. Finally, I organized filters into “My Filters,” “Others,” and “Expired” categories, prioritizing users' own filters to <b>improve 
-                              navigation and speed up access</b>.
+                              For filter value presentation, I initially used accordions, but the component was being phased out due to long-scroll usability issues elsewhere in the 
+                              system. I later tested hover-based previews, but that conflicted with existing tooltip usage for truncated names. Lastly, I introduced a <b>click-to-view 
+                              detail pattern</b> using a <b>multi-layer modeless</b> experience, allowing users to focus on individual filter details, including the name, description, and full 
+                              filter values. I also organized filters into three categories, <b>prioritizing users' own filters to improve navigation</b>.
                           </p>   
+
 
                         </td>
                         </tr>
@@ -952,13 +986,14 @@
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-53.png" class="icon_numbers" alt="Number 2"></td>
                           <td class="column02"><p>
-                              For the filter apply interaction, my initial design used the filter name itself as a hyperlink to apply the filter. However, this pattern did not align with our design system guidelines, so I revised 
-                              the interaction by introducing a dedicated “Apply” button within the actions column of the table.
+                              For filter apply, my initial design used the filter name itself as a hyperlink. However, this didn’t align with our design system’s click-to-view pattern, 
+                              so I revised the interaction with a dedicated “Apply” button in the table’s “Actions” column.
                           </p>
                           
                           <p>
-                              There was also active discussion around the sharing experience. Although users could technically share a filtered view by copying the browser URL, the workflow wasn’t very intuitive or convenient. 
-                              I advocated for a dedicated “Copy to Share” action using existing components and placed it in the first layer of the list view to <b>make sharing faster and more discoverable</b>.
+                              Regarding sharing, although users could technically share a filtered view by copying the browser URL, the workflow was not very intuitive or convenient. 
+                              I advocated for a dedicated “Copy to Share” action using existing components and placed it in the first layer of the list view to <b>make sharing faster 
+                              and more discoverable</b>.
                           </p>   
 
                         </td>
@@ -987,9 +1022,9 @@
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-54.png" class="icon_numbers" alt="Number 3"></td>
                           <td class="column02"><p>
-                              As more controls moved into the first layer, I realized the interface was becoming visually crowded. To <b>simplify the experience and support future scalability</b>, I moved deletion into a centralized 
-                              Management page where users could view and manage all filters across pages within the same tenant. In later iterations, I also <b>refined the deletion logic</b>: Users could only delete their own filters, 
-                              while admins had permission to delete any saved filter.
+                              For filter maintenance, I moved deletion into a centralized Management page to <b>simplify the experience and support future scalability</b>, where users could 
+                              view and manage all filters across pages within the same tenant. I also <b>refined the deletion logic</b>: users could only delete their own filters, while 
+                              admins had permission to delete any saved filter.
                           </p>
                         
                         </td>
@@ -1017,19 +1052,28 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-55.png" class="icon_numbers" alt="Number 4"></td>
-                          <td class="column02"><p>
-                              As the iteration progressed, I further refined the filter access and application logic. Saved filters were scoped to their dedicated namespaces to <b>respect data isolation across different business units</b>, 
-                              and shared URLs would preserve the associated namespace context. I also polished several interaction details — renaming the feature to “Saved Filters” to make it more intuitive, updating action 
-                              placements to <b>align with the latest design system patterns</b>, and <b>adding bulk deletion to help users manage multiple filters more efficiently</b>. To prevent conflicts and confusion, I decided <b>not to allow 
-                              multiple saved filters to be applied simultaneously on the same page</b>. I also explored adding distinct visual treatments for the currently applied filter, but implementing that required additional API 
-                              support, so it was deferred beyond phase one.
+                          <td class="column02">
+                          <p>
+                              I further refined the filter access and application logic as the iteration progressed. Saved filters were scoped to their dedicated namespaces to <b>respect 
+                              data isolation across different business units</b>, and shared URLs would preserve the associated namespace context. 
                           </p>
 
                           <p>
-                              Another major area I pushed on was naming flexibility. I advocated for <b>removing unnecessary input restrictions</b> and allowing users to include uppercase letters, spaces, and special characters in filter 
-                              names. Initially, the Bot Defense engineering team pushed back due to technical constraints and prioritization concerns. However, when other XC product teams later adopted the feature and supported the 
-                              change, I used that momentum to drive alignment back into Bot Defense. In the end, we established <b>a more user-friendly naming system while maintaining uniqueness</b> by allowing each filter name to be used 
-                              only once within the same namespace.
+                              I also polished several interaction details — like renaming the feature to make it more intuitive, and adding <b>bulk deletion to help users manage multiple 
+                              filters more efficiently</b>. To prevent conflicts and confusion, I decided <b>not to allow multiple saved filters to be applied simultaneously on the same page</b>. 
+                          </p>
+
+                          <p>
+                              I also pushed on naming flexibility. I advocated for <b>removing unnecessary input restrictions</b> and allowing users to include uppercase letters, spaces, and 
+                              special characters in filter names. Initially, the Bot Defense engineering team pushed back due to technical constraints and prioritization concerns. 
+                              However, when other XC product teams later adopted the feature and supported the change, I used that momentum to drive alignment back into Bot Defense. 
+                              In the end, we established a more <b>user-friendly naming system while maintaining uniqueness</b> by allowing each filter name to be used only once within the 
+                              same namespace.
+                          </p>
+
+                          <p>
+                              Besides, I also explored adding distinct visual treatments for the currently applied filter, but implementing that required additional API support, so it was 
+                              deferred beyond phase one.
                           </p>   
 
                         </td>
@@ -1066,13 +1110,13 @@
 <!-- Design Challenges & Iteration – Time Expiration Situations -->
 
 <div id="design_challenges_and_iteration_time_expiration_situations">
-  <div class="project_body_overlay01">
+  <div class="project_body_overlay02">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
                 <div class="item04" id="f5xc_page">
 
-                <h3>Design Challenges & Iteration – Time Expiration Situations</h3>
+                <h3>Design Challenge 3 – Time Expiration Situations</h3>
 
                 <h6 class="f5xc_color">Address conflict between limited data retention and custom time range selection.</h6>
 
@@ -1167,13 +1211,13 @@
 <!-- Design Challenges & Iteration – Filter Value Missing & Data Missing -->
 
 <div id="design_challenges_and_iteration_filter_value_missing_and_data_missing">
-  <div class="project_body_overlay02">
+  <div class="project_body_overlay01">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
                 <div class="item04" id="f5xc_page">
 
-                <h3>Design Challenges & Iteration – Filter Value Missing & Data Missing</h3>
+                <h3>Design Challenge 4 – Filter Value Missing & Data Missing</h3>
 
                 <h6 class="f5xc_color">Handle dynamic filter keys and values caused by evolving configurations in saved filters.</h6>
 
@@ -1338,13 +1382,13 @@
 <!-- Design Challenges & Iteration – Deleted Filters -->
 
 <div id="design_challenges_and_iteration_deleted_filters">
-  <div class="project_body_overlay01">
+  <div class="project_body_overlay02">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
                 <div class="item04" id="f5xc_page">
 
-                <h3>Design Challenges & Iteration – Deleted Filters</h3>
+                <h3>Design Challenge 5 – Deleted Filters</h3>
 
                 <h6 class="f5xc_color">Address scenarios where the UI becomes out of sync with the latest system state.</h6>
 
@@ -1383,7 +1427,7 @@
 
 
 
-        <img src="img/f5_filter_reusability_picture/challenge_05.1.png" class="design_refinement_picture" alt="Map out four key scenarios.">
+        <img src="img/f5_filter_reusability_picture/challenge_05.1.png" class="design_refinement_picture_smaller" alt="Map out four key scenarios.">
 
         <div class="row">
             <div class="col-sm-12"> 
@@ -1505,7 +1549,7 @@
 <!-- Implementation Support -->
 
   <div id="implementation_support">
-      <div class="project_body_overlay02">
+      <div class="project_body_overlay01">
         <div class="container">
             <div class="row">
                 <div class="col-sm-12"> 
@@ -1585,7 +1629,7 @@
 <!-- Final Design -->
 
 <div id="final_design">
-  <div class="project_body_overlay01">
+  <div class="project_body_overlay02">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
@@ -1727,7 +1771,7 @@
 <!-- Impacts -->
 
 <div id="impacts">
-  <div class="project_body_overlay02">
+  <div class="project_body_overlay01">
     <div class="container">
         <div class="row">
             <div class="col-sm-12"> 
@@ -1900,7 +1944,7 @@
 <!-- Reflection -->
 
 <div id="reflection">
-  <div class="project_body_overlay01">
+  <div class="project_body_overlay02">
     <div class="container">
         <div class="row">
                 <div class="item02" id="f5xc_page">
