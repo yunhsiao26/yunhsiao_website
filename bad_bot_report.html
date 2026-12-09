@@ -438,9 +438,9 @@
                           <td class="column02"><p>
                             To help users quickly browse and focus on key information, I proposed <b>organizing the content into clearly defined sections</b>. The page was designed to address user needs by including insights such as 
                             changes in trends, percentage distribution across flows and endpoints, breakdown of actions (e.g., monitored vs. mitigated bad traffic), and distribution of malicious traffic by protected application. 
-                            Based on these topics, we divided the page into three main sections: <b>highlights (overview and summary), traffic trends, and event breakdown</b>. The highlights section was placed above the fold for 
-                            immediate visibility. As SMEs contributed more data and we gathered feedback from customers, I iterated on the widgets (infographics and data visualizations), and explored various layout options 
-                            to ensure a <b>logical, easy-to-digest reading flow</b>.
+                            Based on these topics, I collaborated with PMs to divide the page into three main sections: <b>highlights (overview and summary), traffic trends, and event breakdown</b>. The highlights section was 
+                            placed above the fold for immediate visibility. As SMEs contributed more data and we gathered feedback from customers, I iterated on the widgets (infographics and data visualizations), and explored 
+                            various layout options to ensure a <b>logical, easy-to-digest reading flow</b>.
                           </p>
                         </td>
                         </tr>
@@ -525,13 +525,30 @@
                     <table class="a">
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-55.png" class="icon_numbers" alt="Number 4"></td>
-                          <td class="column02"><p>
-                              In the traffic trends section, one of our goals was to help users easily <b>understand event patterns across applications over time</b>. There was internal debate about whether to prioritize percentage or
-                              absolute event counts, so I <b>proposed a new tooltip design that displays both metrics, along with a total summary</b> for added context. For application selection, I <b>explored several interaction options 
-                              to improve usability</b>. These included displaying separate lists for available and selected apps, showing event counts and percentages within the dropdown, pre-selecting the top 10 apps by default with 
-                              a “Reset to Top 10” option, and supporting a “Clear All” function. I also ensured users were informed about how many apps were available and how many had been selected, set a maximum selection limit, 
-                              and added a reminder message prompting users to select at least one app when none were chosen.
+                          <td class="column02">
+                            <p>
+                              In the traffic trends section, one key goal was to help users quickly <b>understand event patterns across applications over time</b>. Through discussions with SMEs, 
+                              I learned that <b>beyond total event counts, users cared more about percentage changes</b>. I incorporated this insight into new infographic concepts, including 
+                              widgets, tooltips, and dropdowns. I also designed enhanced tooltips to <b>show both metrics and overall totals</b>, providing users with <b>more context at a glance</b>.
                             </p>
+
+                            <p>
+                              For application presentation, I learned that while most customers had fewer than 10 applications, there was <b>no limit to how many they could configure</b>. 
+                              Supporting larger numbers was therefore an important scalability consideration. Since existing components were not well suited to this use case, I explored 
+                              ways to <b>present the data clearly without overwhelming users</b>. Based on the data, I worked with PMs to prioritize the most common scenario: 
+                              displaying the <b>top 10 by default and limiting the visualization to 10 selections</b>. This kept the experience <b>focused</b> while leaving room for 
+                              <b>future scalability</b>.
+                            </p>
+
+                            <p>
+                              I also worked closely with the design system (DS) team to explore app-selection interactions and improve usability.  These included displaying separate lists 
+                              for available and selected apps, <b>showing event counts and percentages</b> within the dropdown, pre-selecting the top 10 apps by default with a <b>“Reset to Top 10”</b> 
+                              option, and supporting a <b>“Clear All”</b> function. I also ensured users were informed about how many apps were available and how many had been selected, set a 
+                              maximum selection limit, and added a <b>reminder message</b> prompting users to select at least one app when none were chosen.
+                            </p>
+
+
+
                         </td>
                         </tr>
 
@@ -557,16 +574,17 @@
                         <tr>
                           <td class="column06"><img src="img/icons_numbers/icons_number-56.png" class="icon_numbers" alt="Number 5"></td>
                           <td class="column02"><p>
-                            For the traffic breakdown of transactions, we <b>grouped data by patterns and explored multiple presentation methods</b>. This included using a data grid and accordion layout, where each row displayed summary 
-                            KPIs, and expanding it revealed top data points. I <b>experimented with different typography styles to enhance clarity and hierarchy</b>. In the detailed view, KPIs were sorted from highest to lowest, helping 
-                            users quickly understand the percentage occupied by the top ten items, with the option to view the full dataset in a secondary layer.
+                            For the transaction traffic breakdown, our goal was to help users access richer insights in a more concise and digestible format. To <b>organize data by patterns</b>, 
+                            I explored different presentation approaches, including data grids and accordions. Each row displayed <b>summary KPIs, with expandable details</b> revealing the top 
+                            data points. I also experimented with typography to </b>strengthen visual hierarchy</b>. In the detailed view, I <b>sorted KPIs from highest to lowest</b>, helping users 
+                            quickly understand <b>the distribution across the top 10 items</b>, with an option to explore the full dataset in a secondary view.
                           </p>
 
                           <p>
-                            I also explored various visualization types to improve data presentation, ranging from donut charts to distribution bar charts, aiming to enhance readability and make more efficient use of space. 
-                            For line charts, I focused on improving clarity by making lines bolder and <b>highlighting key data points</b> such as the maximum and minimum values. Additionally, I proposed an improved tooltip design 
-                            that summarized the total count, along with event numbers and percentage shares. Throughout the iteration process, we dedicated to help users <b>access richer insights in a more concise and easily 
-                            understandable format</b>.
+                            I also explored different visualization types, from donut charts to distribution bar charts, to <b>improve readability and make better use of screen space</b>. For 
+                            line charts, I focused on clarity by increasing line weight and <b>highlighting key data points</b>, such as maximum and minimum values. Although the proposal 
+                            received positive feedback from the design team, it could not be implemented immediately due to platform-wide consistency concerns. We documented it as 
+                            a reference for future improvements.
                           </p>
                         </td>
                         </tr>
@@ -609,7 +627,7 @@
                 <h6 class="f5xc_color">Demonstrate the final version of Bad Bot Report.</h6>
 
               <p>
-                In the later stages of the project, I collaborated closely with the design system team to review and refine all visual details of the infographics and data visualizations. I also partnered with the development 
+                In the later stages of the project, I collaborated closely with the DS team to review and refine all visual details of the infographics and data visualizations. I also partnered with the development 
                 team through a formal TOI (Transfer of Information) session and multiple follow-up discussions to ensure the design was fully understood and could be implemented smoothly.
               </p>    
 
@@ -797,7 +815,28 @@
 
 
           
-                  <img src="img/f5_bad_bot_report_picture/intent_widgets.png" class="big_picture" alt="Attack Intent Related Widgets in Bot Defense">
+          <img src="img/f5_bad_bot_report_picture/intent_widgets.png" class="big_picture" alt="Attack Intent Related Widgets in Bot Defense">
+
+
+
+
+
+
+            <div class="col-sm-12"> 
+                <div class="item04" id="f5xc_page">
+                   <p class="paragraph_with_space_above">
+                    Alongside the Bot Defense redesign, I helped <b>scale the F5XC Design System to support new functionality and emerging design needs</b>, contributing 10+ components across 
+                    infographics, data visualizations, and interaction patterns to improve clarity, efficiency, and user control throughout the monitoring experience.  
+                   </p>
+            </div>
+          </div>
+
+
+
+
+          <img src="img/f5_bad_bot_report_picture/new_components_for_reports.png" class="big_picture" alt="New Components for Reports">
+
+
 
 
         </div>
