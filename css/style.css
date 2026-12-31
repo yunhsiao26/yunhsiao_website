@@ -94,16 +94,19 @@ a {
 	font-weight: 500;
 }
 
+a:visited {
+	color: rgba(5,14,18,0.8);
+	font-weight: 650;
+}
+
 a:hover, a:focus {
 	text-decoration: none;
 	color:#079299;
 	font-weight: 650;
 }
 
-a:visited {
-	color: rgba(5,14,18,0.8);
-	font-weight: 650;
-}
+
+
 
 ul {
 	font-size: 16px;
@@ -679,21 +682,23 @@ padding-right: 10%;
 }
 
 
+
+
+
 #about a {
 	color: rgba(5,14,18,0.8);
 	font-weight: 700;
 }
 
-#about a:hover, a:focus {
+#about a:hover,
+#about a:focus {
 	text-decoration: none;
 	color: rgba(7,146,153,0.9);
 	outline: none;
 }
 
-#about a:visited {
-	color: rgba(5,14,18,0.8);
-	font-weight: 700;
-}
+
+
 
 
 
@@ -1467,11 +1472,6 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', end
 	text-align: left;
 	color: rgba(5,14,18,0.8);
 }
-
-
-
-
-
 
 
 
@@ -2318,20 +2318,17 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', end
 
 
 .hover_extra_link {
+	color: rgba(5,14,18,0.8);
 	font-weight: 600;
 }
 
 
-#project_body_section .hover_extra_link:hover, .hover_extra_link:focus, .hover_extra_link:active {
+.hover_extra_link:focus,
+.hover_extra_link:active {
 	font-weight: 600;
 	color: rgba(7,146,153,0.9);
-	outline-color: transparent;
-
+	outline: none;
 }
-
-
-
-
 
 
 
@@ -2523,11 +2520,13 @@ body:has(#side_nav) :is(.project_body_overlay01, .project_body_overlay02, .proje
 	color: rgba(230,230,230,0.9);
 }
 
-#footer a:hover, a:focus{
+#footer a:hover,
+#footer a:focus {
 	text-decoration: none;
 	font-weight: 400;
 	color: rgba(255,255,255);
 }
+
 
 
 
